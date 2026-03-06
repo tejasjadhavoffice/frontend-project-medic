@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medics – NOVA IVF | Demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <h2>Log In</h2>
+
+            <div class="login-field">
+                <label>Customer Id <span>*</span></label>
+                <input type="text" value="" />
+            </div>
+
+            <div class="login-field">
+                <label>Username <span>*</span></label>
+                <input type="text" value="" class="l-blue-bg" />
+            </div>
+
+            <div class="login-field">
+                <label>Password <span>*</span></label>
+                <div class="l-pwd-wrap">
+                    <input type="password" value="" class="l-blue-bg" />
+                    <i class="fa-solid fa-eye-slash"></i>
+                </div>
+            </div>
+
+            <div class="login-actions">
+                <button class="l-btn-cancel">CANCEL</button>
+                <button class="l-btn-continue" onclick="doLogin()">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONFIG (Hidden until logged in) -->
+    <div id="mainApp" style="display: none;">
+
+        <!-- ═══════════════════════════════════════════════
+     TOP HEADER
+═══════════════════════════════════════════════ -->
+        <header class="top-header">
+            <!-- Left: Logo -->
+            <div class="header-left">
+                <button class="hamburger-btn" id="sidebarToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="logo-wrap">
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                            <circle cx="14" cy="14" r="13" stroke="#4f8ef7" stroke-width="2" />
+                            <path d="M14 7v14M7 14h14" stroke="#4f8ef7" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">medics</span>
+                    <span class="badge badge-beta">BETA</span>
+                    <div class="nova-badge">
+                        <span class="nova-dot"></span>
+                        <span class="nova-text">NOVA<br />IVF</span>
+                    </div>
+                </div>
+
+                <!-- Test indicator -->
+                <div class="env-indicators">
+                    <span class="env-dot green"></span>
+                    <span class="env-label">TEST</span>
+                    <span class="env-divider">|</span>
+                    <span class="env-label crm">BLR-KRM</span>
+                    <span class="trial-badge">[ TRIAL ]</span>
+                </div>
+            </div>
+
+            <!-- Right: actions -->
+            <div class="header-right">
+                <div class="location-pill">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>OPD · KRM</span>
+                </div>
+                <button class="icon-btn" title="Help"><i class="fa-regular fa-circle-question"></i></button>
+                <button class="icon-btn" title="Account"><i class="fa-regular fa-circle-user"></i></button>
+                <span class="user-name">TRIVENI G. S</span>
+                <button class="icon-btn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+                <button class="icon-btn" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+            </div>
+        </header>
+
+        <!-- ═══════════════════════════════════════════════
+     LAYOUT: sidebar + page content
+═══════════════════════════════════════════════ -->
+        <div class="layout">
+
+            <!-- ── LEFT SIDEBAR ── -->
+            <aside class="sidebar" id="sidebar">
+
+                <!-- collapse button -->
+                <button class="collapse-btn" id="collapseBtn" title="Collapse sidebar">
+                    «
+                </button>
+
+                <!-- Quick nav -->
+                <nav class="quick-nav">
+                    <a href="#" class="nav-item">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span class="nav-label">WORKLISTS</span>
+                        <i class="fa-solid fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fa-regular fa-star"></i>
+                        <span class="nav-label">MY FAVOURITES</span>
+                        <i class="fa-solid fa-chevron-right nav-arrow"></i>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span class="nav-label">RECENTLY USED</span>
+                        <i class="fa-solid fa-chevron-right nav-arrow"></i>
+                    </a>
+                </nav>
+
+                <!-- Modules section -->
+                <div class="modules-section">
+                    <p class="modules-label">MODULES</p>
+                    <div class="search-wrap">
+                        <input type="text" class="mod-search" placeholder="Search" id="moduleSearch"
+                            autocomplete="off" />
+                        <button class="search-icon-btn" id="clearSearchBtn" style="display:none"
+                            onclick="clearSearch()"><i class="fa-solid fa-circle-xmark"></i></button>
+                        <button class="search-icon-btn" id="searchIconBtn"><i
+                                class="fa-solid fa-magnifying-glass"></i></button>
+                        <button class="search-icon-btn az-btn" id="azBtn"><i
+                                class="fa-solid fa-arrow-down-a-z"></i></button>
+                    </div>
+                </div>
+
+                <!-- Module list -->
+                <nav class="module-nav" id="moduleNav">
+                    <a href="#" class="mod-item" data-tab="Patient Visit">
+                        <i class="fa-solid fa-user-injured"></i>
+                        <span class="mod-label">PATIENT/VISIT</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="EMR">
+                        <i class="fa-solid fa-notes-medical"></i>
+                        <span class="mod-label">EMR</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Appointments">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span class="mod-label">APPOINTMENTS</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="OPD">
+                        <i class="fa-solid fa-hospital"></i>
+                        <span class="mod-label">OPD</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="IPD">
+                        <i class="fa-solid fa-bed-pulse"></i>
+                        <span class="mod-label">IPD</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Day Care">
+                        <i class="fa-solid fa-sun"></i>
+                        <span class="mod-label">DAY CARE</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Emergency">
+                        <i class="fa-solid fa-truck-medical"></i>
+                        <span class="mod-label">EMERGENCY</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Nursing">
+                        <i class="fa-solid fa-user-nurse"></i>
+                        <span class="mod-label">NURSING</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Laboratory">
+                        <i class="fa-solid fa-flask"></i>
+                        <span class="mod-label">LABORATORY</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="Radiology">
+                        <i class="fa-solid fa-x-ray"></i>
+                        <span class="mod-label">RADIOLOGY</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                    <a href="#" class="mod-item" data-tab="OT">
+                        <i class="fa-solid fa-scalpel"></i>
+                        <span class="mod-label">OT</span>
+                        <i class="fa-solid fa-chevron-right mod-arrow"></i>
+                    </a>
+                </nav>
+
+                <!-- Search Results (shown when searching) -->
+                <div class="search-results" id="searchResults" style="display:none"></div>
+
+            </aside>
+
+            <!-- ── MAIN PAGE ── -->
+            <main class="page-main">
+
+                <!-- Tab bar -->
+                <div class="tab-bar" id="tabBar">
+                    <button class="home-tab-btn" title="Home">
+                        <i class="fa-solid fa-house"></i>
+                    </button>
+
+                    <div class="tabs-scroll" id="tabsScroll">
+                        <div class="tab active" id="tab-doctor-appt">
+                            <span class="tab-title">Doctor Appointments</span>
+                            <button class="tab-close" onclick="closeTab('tab-doctor-appt')"><i
+                                    class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="tab" id="tab-register-visit">
+                            <span class="tab-title">Register Patient Visit</span>
+                            <button class="tab-close" onclick="closeTab('tab-register-visit')"><i
+                                    class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <div class="tab new-tab-placeholder" id="tab-new">
+                            <span class="tab-title">New Tab</span>
+                            <button class="tab-close" onclick="closeTab('tab-new')"><i
+                                    class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+
+                    <button class="add-tab-btn" onclick="addTab()" title="New tab">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Content area -->
+                <div class="content-area" id="contentArea">
+
+                    <!-- Empty state (default) -->
+                    <div class="empty-state" id="panelDefault">
+                        <i class="fa-solid fa-grid-2 empty-icon"></i>
+                        <p>Select a module from the sidebar to get started</p>
+                    </div>
+
+                    <!-- Staff page -->
+                    <div class="content-panel" id="panelStaff" style="display:none">
+                        <div class="panel-header">
+                            <h1 class="panel-title">Staff</h1>
+                        </div>
+                        <div class="panel-subtitle">
+                            <a href="#" class="subtitle-link">Nova IVF Fertility Koramangala - Bangalore</a>
+                            <span class="subtitle-unit">(A unit of Rhea Healthcare Private Limited)</span>
+                        </div>
+
+                        <!-- Search Form Card -->
+                        <div class="staff-search-card">
+                            <div class="staff-card-title">Staff</div>
+
+                            <!-- Form grid: 2 columns -->
+                            <div class="staff-form-grid">
+
+                                <!-- LEFT COLUMN -->
+                                <div class="staff-form-col">
+                                    <div class="sf-row">
+                                        <label class="sf-label">Name</label>
+                                        <input type="text" class="sf-input" id="staffName" placeholder="" />
+                                    </div>
+                                    <div class="sf-row">
+                                        <label class="sf-label">Code</label>
+                                        <input type="text" class="sf-input" id="staffCode" placeholder="" />
+                                    </div>
+                                    <div class="sf-row">
+                                        <label class="sf-label">Speciality</label>
+                                        <div class="sf-select-wrap">
+                                            <select class="sf-select" id="staffSpeciality">
+                                                <option value=""></option>
+                                                <option>Fertility</option>
+                                                <option>Gynaecology</option>
+                                                <option>Embryology</option>
+                                                <option>Andrology</option>
+                                                <option>Nursing</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down sf-chevron"></i>
+                                        </div>
+                                    </div>
+                                    <div class="sf-row">
+                                        <label class="sf-label">Unit</label>
+                                        <div class="sf-select-wrap">
+                                            <select class="sf-select" id="staffUnit">
+                                                <option value=""></option>
+                                                <option>KRM – Koramangala</option>
+                                                <option>HSR – HSR Layout</option>
+                                                <option>BLR – Bangalore East</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down sf-chevron"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT COLUMN -->
+                                <div class="staff-form-col">
+                                    <div class="sf-row">
+                                        <label class="sf-label">Role</label>
+                                        <div class="sf-select-wrap">
+                                            <select class="sf-select" id="staffRole">
+                                                <option value=""></option>
+                                                <option>Doctor</option>
+                                                <option>Nurse</option>
+                                                <option>Lab Technician</option>
+                                                <option>Receptionist</option>
+                                                <option>Admin</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down sf-chevron"></i>
+                                        </div>
+                                    </div>
+                                    <div class="sf-row">
+                                        <label class="sf-label">Login ID</label>
+                                        <input type="text" class="sf-input" id="staffLoginId" placeholder="" />
+                                    </div>
+                                    <div class="sf-row">
+                                        <label class="sf-label">Category</label>
+                                        <div class="sf-select-wrap">
+                                            <select class="sf-select" id="staffCategory">
+                                                <option value=""></option>
+                                                <option>Medical</option>
+                                                <option>Para-Medical</option>
+                                                <option>Administrative</option>
+                                                <option>Support</option>
+                                            </select>
+                                            <i class="fa-solid fa-chevron-down sf-chevron"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div><!-- /staff-form-grid -->
+
+                            <!-- Radio row + Buttons row -->
+                            <div class="sf-bottom-row">
+                                <div class="sf-radio-group">
+                                    <label class="sf-radio">
+                                        <input type="radio" name="staffStatus" value="active" checked />
+                                        <span class="sf-radio-dot"></span>
+                                        Active
+                                    </label>
+                                    <label class="sf-radio">
+                                        <input type="radio" name="staffStatus" value="inactive" />
+                                        <span class="sf-radio-dot"></span>
+                                        Inactive
+                                    </label>
+                                    <label class="sf-radio">
+                                        <input type="radio" name="staffStatus" value="both" />
+                                        <span class="sf-radio-dot"></span>
+                                        Both
+                                    </label>
+                                </div>
+                                <div class="sf-btn-group">
+                                    <button class="sf-btn-search" onclick="staffSearch()">Search</button>
+                                    <button class="sf-btn-refresh" onclick="staffRefresh()">Refresh</button>
+                                </div>
+                            </div>
+
+                        </div><!-- /staff-search-card -->
+
+                        <!-- Results area (empty for now) -->
+                        <div class="staff-results" id="staffResults"></div>
+                    </div>
+
+
+                    <!-- Staff Appointments page -->
+                    <div class="content-panel" id="panelStaffAppt" style="display:none">
+                        <div class="panel-header">
+                            <h1 class="panel-title">Staff Appointments</h1>
+                        </div>
+                        <div class="panel-subtitle">
+                            <a href="#" class="subtitle-link">Nova IVF Fertility Koramangala - Bangalore</a>
+                            <span class="subtitle-unit">(A unit of Rhea Healthcare Private Limited)</span>
+                        </div>
+                        <div class="panel-loading">
+                            <div class="loading-spinner"></div>
+                            <span>Loading Staff Appointments...</span>
+                        </div>
+                    </div>
+
+                    <!-- Staff Master Data Export page -->
+                    <div class="content-panel" id="panelStaffExport" style="display:none">
+                        <div class="panel-header">
+                            <h1 class="panel-title">Staff Master Data Export</h1>
+                        </div>
+                        <div class="panel-subtitle">
+                            <a href="#" class="subtitle-link">Nova IVF Fertility Koramangala - Bangalore</a>
+                            <span class="subtitle-unit">(A unit of Rhea Healthcare Private Limited)</span>
+                        </div>
+                        <div class="panel-loading">
+                            <div class="loading-spinner"></div>
+                            <span>Loading Staff Master Data Export...</span>
+                        </div>
+                    </div>
+
+                    <!-- Generic content panel for other modules -->
+                    <div class="content-panel" id="panelGeneric" style="display:none">
+                        <div class="panel-header">
+                            <h1 class="panel-title" id="genericPanelTitle">Module</h1>
+                        </div>
+                        <div class="panel-subtitle">
+                            <a href="#" class="subtitle-link">Nova IVF Fertility Koramangala - Bangalore</a>
+                            <span class="subtitle-unit">(A unit of Rhea Healthcare Private Limited)</span>
+                        </div>
+                        <div class="panel-loading">
+                            <div class="loading-spinner"></div>
+                            <span id="genericLoadingText">Loading...</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Staff Master View (Opened by clicking Login ID) -->
+                <div class="content-panel" id="panelStaffMaster"
+                    style="display:none; background:#f4f5f8; overflow:auto;">
+                    <!-- Header (Purple bar) -->
+                    <div class="sm-header">
+                        Staff Master
+                    </div>
+
+                    <div class="sm-form-container">
+                        <div class="sm-grid">
+
+                            <!-- LEFT COLUMN -->
+                            <div class="sm-col">
+                                <input type="hidden" id="smMasterLoginId" />
+                                <div class="sm-row">
+                                    <label>Staff Abbreviation <span class="req">*</span></label>
+                                    <input type="text" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>E-mail id</label>
+                                    <div class="sm-input-group">
+                                        <input type="text" class="sm-input" />
+                                        <label class="sm-check-inline">
+                                            <input type="checkbox" /> Update Appt. to Google Cal.
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="sm-row">
+                                    <label>Mobile No. <span class="req">*</span></label>
+                                    <input type="text" class="sm-input" value="9886192185" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Date of joining</label>
+                                    <input type="date" class="sm-input" value="2023-06-25" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Date of leaving</label>
+                                    <input type="date" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Bank name</label>
+                                    <input type="text" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Bank account number</label>
+                                    <input type="text" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Category</label>
+                                    <select class="sm-select">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-row">
+                                    <label>Designation</label>
+                                    <select class="sm-select">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-row">
+                                    <label>Staff Benefit Scheme</label>
+                                    <select class="sm-select" style="max-width:120px">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-row">
+                                    <label>Staff Type</label>
+                                    <select class="sm-select">
+                                        <option></option>
+                                    </select>
+                                </div>
+
+                                <div class="sm-row-check" style="margin-top:10px;">
+                                    <input type="checkbox" /> <label>Is a Service Provider</label>
+                                </div>
+                                <div class="sm-row-check">
+                                    <input type="checkbox" /> <label>Is schedulable</label>
+                                </div>
+                                <div class="sm-row-check">
+                                    <input type="checkbox" id="smMasterActive" checked /> <label>Active</label>
+                                </div>
+
+                                <div class="sm-dependent-details">
+                                    ▶ Staff Dependent Details
+                                </div>
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+                            <div class="sm-col">
+                                <!-- Roles Listbox Area -->
+                                <div class="sm-roles-area">
+                                    <div class="sm-roles-box">
+                                        <div class="sm-role-title">Standard Roles</div>
+                                        <div class="sm-role-list">
+                                            <label><input type="checkbox" /> Accountant</label>
+                                            <label><input type="checkbox" /> Admin</label>
+                                            <label><input type="checkbox" /> Anaesthetists</label>
+                                            <label><input type="checkbox" /> Analytics</label>
+                                            <label><input type="checkbox" /> Andrologist</label>
+                                            <label><input type="checkbox" /> Base User Role</label>
+                                            <label><input type="checkbox" /> Can edit open IVF EMR</label>
+                                        </div>
+                                        <button class="sm-btn">Add Selected</button>
+                                    </div>
+
+                                    <div class="sm-roles-box">
+                                        <div class="sm-role-title">Assigned Roles</div>
+                                        <div class="sm-role-list selected-list">
+                                            <label><input type="checkbox" /> Admin</label>
+                                            <label><input type="checkbox" /> Base User Role</label>
+                                            <label><input type="checkbox" /> Lab Sample Collection</label>
+                                            <label><input type="checkbox" /> Sub Store</label>
+                                        </div>
+                                        <button class="sm-btn">Remove Selected</button>
+                                    </div>
+                                </div>
+
+                                <div class="sm-row" style="margin-top:40px;">
+                                    <label>Branch name</label>
+                                    <input type="text" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>IFSC code</label>
+                                    <input type="text" class="sm-input" />
+                                </div>
+                                <div class="sm-row">
+                                    <label>Subcategory</label>
+                                    <select class="sm-select">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-row">
+                                    <label>Staff Bed Eligibility</label>
+                                    <select class="sm-select">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-row" style="align-items:flex-start; margin-top:20px;">
+                                    <label>Qualification</label>
+                                    <textarea class="sm-textarea"></textarea>
+                                </div>
+                                <div class="sm-row-check" style="margin-top:20px;">
+                                    <input type="checkbox" id="smMasterIsUser" checked /> <label>Is a User</label>
+                                </div>
+                            </div>
+
+                        </div><!-- /sm-grid -->
+
+                        <!-- Lower Section -->
+                        <div class="sm-lower-section">
+                            <div class="sm-team-row">
+                                <div class="sm-team-col">
+                                    <label>Team</label>
+                                    <select class="sm-select" style="max-width:200px;">
+                                        <option></option>
+                                    </select>
+                                </div>
+                                <div class="sm-team-col">
+                                    <label>Pool Point</label>
+                                    <input type="text" class="sm-input" value="0"
+                                        style="max-width:80px; text-align:right;" />
+                                </div>
+                            </div>
+
+                            <hr class="sm-divider" />
+
+                            <div class="sm-unit-details">
+                                <h3 class="sm-h3">Staff unit details</h3>
+
+                                <div class="sm-unit-add-row">
+                                    <div class="sm-unit-add-col">
+                                        <label
+                                            style="width:140px; color:#4d5577; font-size:11.5px; margin-right:-8px;">Unit</label>
+                                        <select class="sm-select" style="max-width:240px;">
+                                            <option></option>
+                                        </select>
+                                    </div>
+                                    <div class="sm-unit-add-right">
+                                        <label class="sm-check-inline"><input type="checkbox" /> Is primary</label>
+                                        <button class="sm-add-btn">Add</button>
+                                    </div>
+                                </div>
+
+                                <table class="sm-unit-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Unit<span class="req">*</span></th>
+                                            <th>Is primary</th>
+                                            <th>Entity</th>
+                                            <th style="width:30px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="smt-unit-name">PHARMACY</div>
+                                                <a href="#" class="smt-working-hours">SET WORKING HOURS</a>
+                                            </td>
+                                            <td><input type="checkbox" /></td>
+                                            <td>Nova IVF Fertility Koramangala - Bangalore(A unit of Rhea Healthcare
+                                                Private
+                                                Limited)</td>
+                                            <td class="smt-delete"><i class="fa-solid fa-xmark"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="smt-unit-name">Pharmacy-Retail Sales-KRM</div>
+                                                <a href="#" class="smt-working-hours">SET WORKING HOURS</a>
+                                            </td>
+                                            <td><input type="checkbox" /></td>
+                                            <td>Nova IVF Fertility Koramangala - Bangalore(A unit of Rhea Healthcare
+                                                Private
+                                                Limited)</td>
+                                            <td class="smt-delete"><i class="fa-solid fa-xmark"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="smt-unit-name">OT - KRM</div>
+                                                <a href="#" class="smt-working-hours">SET WORKING HOURS</a>
+                                            </td>
+                                            <td><input type="checkbox" /></td>
+                                            <td>Nova IVF Fertility Koramangala - Bangalore(A unit of Rhea Healthcare
+                                                Private
+                                                Limited)</td>
+                                            <td class="smt-delete"><i class="fa-solid fa-xmark"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="smt-unit-name">OPD - KRM</div>
+                                                <a href="#" class="smt-working-hours">SET WORKING HOURS</a>
+                                            </td>
+                                            <td><input type="checkbox" /></td>
+                                            <td>Nova IVF Fertility Koramangala - Bangalore(A unit of Rhea Healthcare
+                                                Private
+                                                Limited)</td>
+                                            <td class="smt-delete"><i class="fa-solid fa-xmark"></i></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="smt-unit-name">NURSING STATION - KRM</div>
+                                                <a href="#" class="smt-working-hours">SET WORKING HOURS</a>
+                                            </td>
+                                            <td><input type="checkbox" /></td>
+                                            <td>Nova IVF Fertility Koramangala - Bangalore(A unit of Rhea Healthcare
+                                                Private
+                                                Limited)</td>
+                                            <td class="smt-delete"><i class="fa-solid fa-xmark"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer Section -->
+                    <div class="sm-footer-section">
+                        <div class="sm-footer-top">
+                            <a href="#" class="sm-footer-link">CONFIGURE DIGITAL SIGNATURE</a>
+                        </div>
+                        <div class="sm-footer-bar">
+                            <div class="sm-footer-left">
+                                <button class="sm-btn-reset">Reset logged in session</button>
+                            </div>
+                            <div class="sm-footer-right">
+                                <button class="sm-btn-save" onclick="saveStaffMaster()">Save</button>
+                                <button class="sm-btn-close" onclick="closeTabByName('Staff Master')">Close</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+
+    </div> <!-- /mainApp -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
